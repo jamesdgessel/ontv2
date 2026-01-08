@@ -1,0 +1,42 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// App - modular unit installed in workspace rail
+// LLM: Apps appear in rail, control sidebar content and content template.
+// Each app defines HOW to display objects, not WHAT objects exist.
+// Follows FLAT architecture: App is entity, templates are refs to BlockTemplate entities.
+//
+
+// App installed in workspace
+// Controls sidebar mode, object queries, and content rendering.
+// Templates reference BlockTemplate entities (flat), not embedded JSON.
+App: OntEntity {
+  app                                        // Marker for filtering
+  dis:              Str                      // Display name (shown in rail tooltip)
+  icon:             Str                      // Lucide icon name (e.g., "layout-dashboard")
+  route:            Str?                     // Optional route prefix (e.g., "/dashboards")
+  sidebarMode:      SidebarMode              // How sidebar behaves for this app
+  objectQuery:      Str?                     // Axon query for sidebar items
+  childQuery:       Str?                     // For tree mode: query for children
+  
+  // Templates are REFS to BlockTemplate entities (flat architecture)
+  itemTemplate:     Ref?<of:BlockTemplate>   // How to render sidebar item
+  contentTemplate:  Ref?<of:BlockTemplate>   // How to render selected object in content
+  
+  // Inline config ONLY for small, app-specific, never-shared blocks
+  sidebarConfig:    List?<of:Dict>           // Custom sidebar blocks (if mode=custom)
+  
+  defaultPage:      Ref?<of:Page>            // Static page (if mode=none)
+  workspaceRef:     Ref<of:Workspace>        // Parent workspace
+  workspace:        Query<of:Workspace, via:"workspaceRef">
+  sortOrder:        Int?                     // Order in rail
+}
+
+// Sidebar behavior modes (Choice pattern for marker filtering)
+SidebarMode: Choice <sealed>
+NoneSidebarMode: SidebarMode { none }        // No sidebar - just renders defaultPage
+ListSidebarMode: SidebarMode { list }        // Flat list of objects from objectQuery
+TreeSidebarMode: SidebarMode { tree }        // Hierarchical tree with childQuery
+CustomSidebarMode: SidebarMode { custom }    // Renders sidebarConfig blocks
+

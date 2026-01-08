@@ -1,0 +1,23 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Shell layout configuration - controls which regions are visible
+// LLM: This is separate from ShellConfig (AI settings). Layout = regions, Config = AI.
+//
+
+// Shell region visibility and sizing
+ShellLayout: Dict {
+  header:           Bool?  { val: true }    // Show header region
+  rail:             Bool?  { val: true }    // Show app rail (Activity Bar)
+  primarySidebar:   Bool?  { val: true }    // Show primary sidebar
+  secondarySidebar: Bool?                   // Show secondary sidebar (context panels)
+  toolbar:          Bool?                   // Show toolbar above content
+  drawer:           Bool?                   // Show bottom drawer
+  railPosition:     RailPosition?           // Rail placement
+  sidebarWidth:     Int?   { val: 280 }     // Primary sidebar width in px
+}
+
+// Rail position options
+RailPosition: Enum { left, right }
+

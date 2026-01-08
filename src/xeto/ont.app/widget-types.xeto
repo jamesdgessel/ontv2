@@ -1,0 +1,37 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Widget subtypes - extend Widget for specialized widgets
+//
+
+// Chart visualization widget
+ChartWidget: Widget {
+  chartWidget              // Marker for filtering
+  chartConfig: ChartConfig // Chart-specific configuration
+}
+
+// Tabular data display widget
+TableWidget: Widget {
+  tableWidget              // Marker for filtering
+  tableConfig: TableConfig // Table-specific configuration
+}
+
+// KPI/stat card widget
+CardWidget: Widget {
+  cardWidget             // Marker for filtering
+  cardConfig: CardConfig // Card-specific configuration
+}
+
+// Rich text/markdown widget
+TextWidget: Widget {
+  textWidget             // Marker for filtering
+  textConfig: TextConfig // Text-specific configuration
+}
+
+// Geographic map widget
+MapWidget: Widget {
+  mapWidget            // Marker for filtering
+  mapConfig: MapConfig // Map-specific configuration
+}
+

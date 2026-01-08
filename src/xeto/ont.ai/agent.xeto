@@ -1,0 +1,21 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Agent - AI configuration with specific capabilities
+//
+
+// AI agent configuration with specific capabilities.
+Agent: OntEntity {
+  agent                          // Marker for filtering
+  dis:          Str              // Display name
+  description:  Str?             // Description of purpose
+  systemPrompt: Str              // System prompt
+  model:        Str?             // Model to use
+  temperature:  Number?          // Temperature 0-1
+  maxTokens:    Int?             // Max response tokens
+  tools:        List?<of:Ref<of:Tool>>  // Available tools
+  createdAt:    DateTime?        // When created
+  updatedAt:    DateTime?        // When last modified
+}
+

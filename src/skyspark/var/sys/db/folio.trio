@@ -1,0 +1,15 @@
+id:@30eaf9fd-2e9c6496
+name:"sys.template"
+mod:2026-01-02T21:49:49.641Z
+rt:lib
+---
+id:@30e59d5a-fe47f3a2
+mod:2025-12-29T20:13:14.012Z
+rt:meta
+version:"4.0.4"
+---
+id:@30e59d4b-92507fe8
+name:"hx.http"
+httpPort:8080
+mod:2025-12-29T20:12:59.265Z
+rt:lib

@@ -1,0 +1,30 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Tool - function that an AI agent can invoke
+//
+
+// Function that an AI agent can invoke.
+Tool: OntEntity {
+  tool                    // Marker for filtering
+  dis:         Str        // Function name shown to AI
+  description: Str        // Description for AI
+  parameters:  ToolParams // Parameter schema
+  createdAt:   DateTime?  // When created
+}
+
+// Tool parameter schema (JSON Schema style)
+ToolParams: Dict {
+  type:       Str "object"   // Always "object" for tool params
+  properties: Dict           // Property definitions
+  required:   List?<of:Str>  // Required property names
+}
+
+// Tool parameter property definition
+ToolParamProp: Dict {
+  type:        Str    // Parameter type: string, number, boolean, array, object
+  description: Str    // Description for AI
+  enum:        List?  // Allowed values if enumerated
+}
+

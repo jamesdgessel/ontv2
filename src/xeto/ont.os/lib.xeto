@@ -1,0 +1,16 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+
+pragma: Lib <
+  doc: "Ontologent core base library - foundational specs for the ont.* family"
+  version: "0.0.1"
+  depends: {
+    { lib: "sys", versions: "5.0.x" }
+  }
+  org: {
+    dis: "Ontologent"
+    uri: "https://ontologent.ai"
+  }
+>

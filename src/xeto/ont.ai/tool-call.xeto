@@ -1,0 +1,21 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Tool call and result - AI tool invocations
+//
+
+// Tool invocation requested by assistant
+ToolCall: Dict {
+  toolCallId: Str   // Unique ID for this call
+  toolName:   Str   // Name of tool to call
+  args:       Dict  // Arguments passed to tool
+}
+
+// Result from tool execution
+ToolResult: Dict {
+  toolCallId: Str   // ID of corresponding ToolCall
+  result:     Obj   // Return value from tool
+  error:      Str?  // Error message if failed
+}
+

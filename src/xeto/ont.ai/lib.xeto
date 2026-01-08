@@ -1,0 +1,19 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+
+pragma: Lib <
+  doc: "Ontologent AI/LLM entities - Agent, Tool, Conversation, Message"
+  version: "0.0.1"
+  depends: {
+    { lib: "sys", versions: "5.0.x" }
+    { lib: "ph", versions: "5.0.x" }
+    { lib: "ont.os", versions: "0.0.x" }
+    { lib: "ont.app", versions: "0.0.x" }
+  }
+  org: {
+    dis: "Ontologent"
+    uri: "https://ontologent.ai"
+  }
+>

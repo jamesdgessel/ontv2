@@ -1,0 +1,81 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Pre-built AI instances - agent templates and tools
+//
+
+// =============================================================================
+// AGENT TEMPLATES
+// =============================================================================
+
+// Default conversational agent
+@default-agent: Agent {
+  dis: "Assistant"
+  description: "General-purpose conversational assistant"
+  systemPrompt: "You are a helpful assistant. Answer questions clearly and concisely."
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.7
+  maxTokens: 4096
+}
+
+// Axon query expert agent
+@axon-agent: Agent {
+  dis: "Axon Expert"
+  description: "Specialized in writing and explaining Axon queries"
+  systemPrompt: "You are an Axon query expert. Help users write, debug, and optimize Axon queries for SkySpark. Always explain your queries step by step."
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.3
+  maxTokens: 4096
+}
+
+// Data analysis agent
+@analyst-agent: Agent {
+  dis: "Data Analyst"
+  description: "Specialized in data analysis and visualization"
+  systemPrompt: "You are a data analyst. Help users explore data, identify patterns, and create visualizations. Use Axon queries to fetch and analyze data."
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.5
+  maxTokens: 8192
+}
+
+// =============================================================================
+// TOOL TEMPLATES
+// =============================================================================
+
+// Axon query execution tool
+@axon-query-tool: Tool {
+  dis: "axon_query"
+  description: "Execute an Axon query against the SkySpark database. Returns query results as a grid."
+  parameters: ToolParams {
+    type: "object"
+    properties: {
+      query @query-param: ToolParamProp {
+        type: "string"
+        description: "The Axon query to execute"
+      }
+    }
+    required: { "query" }
+  }
+}
+
+// Read records tool
+@read-tool: Tool {
+  dis: "read_records"
+  description: "Read records from the database using a Haystack filter expression."
+  parameters: ToolParams {
+    type: "object"
+    properties: {
+      filter @filter-param: ToolParamProp {
+        type: "string"
+        description: "Haystack filter expression (e.g., 'site and area > 1000')"
+      }
+      limit @limit-param: ToolParamProp {
+        type: "number"
+        description: "Maximum number of records to return"
+      }
+    }
+    required: { "filter" }
+  }
+}
+

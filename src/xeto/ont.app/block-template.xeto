@@ -1,0 +1,28 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// BlockTemplate - reusable block configuration as flat entity
+// LLM: Use for REUSABLE templates. Inline Dict for one-off configs.
+// Follows flat architecture: templates are queryable entities, not nested JSON.
+//
+
+// Reusable block configuration template.
+// Store as entity when template is shared across widgets/apps.
+// Reference via Ref<of:BlockTemplate> instead of embedding.
+BlockTemplate: OntEntity {
+  blockTemplate                              // Marker for filtering
+  dis:         Str                           // Display name
+  description: Str?                          // Template description
+  category:    BlockCategory?                // Organizational category
+  config:      Dict                          // The block configuration
+  workspaceRef: Ref?<of:Workspace>           // Scope (null = global)
+}
+
+// Block template categories
+BlockCategory: Choice <sealed>
+LayoutBlockCategory: BlockCategory { layoutBlock }
+WidgetBlockCategory: BlockCategory { widgetBlock }
+FormBlockCategory: BlockCategory { formBlock }
+NavBlockCategory: BlockCategory { navBlock }
+

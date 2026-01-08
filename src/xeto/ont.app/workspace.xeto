@@ -1,0 +1,33 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Workspace - top-level organizational container
+// LLM: Workspace controls shell layout + contains apps. Apps appear in rail.
+//
+
+// Top-level container for user work.
+// Contains apps, dashboards, and configuration.
+// Query conversations via: readAll(conversation and workspaceRef==@id)
+Workspace: OntEntity {
+  workspace                                              // Marker for filtering
+  dis:           Str                                     // Display name
+  description:   Str?                                    // Optional description
+  shellLayout:   ShellLayout?                            // Region visibility config
+  shellConfig:   ShellConfig?                            // AI shell configuration
+  theme:         ThemeConfig?                            // Theme settings
+  defaultApp:    Ref?<of:App>                            // Initial active app
+  apps:          Query<of:App, via:"workspaceRef">       // Installed apps
+  dashboards:    Query<of:Dashboard, via:"workspaceRef"> // Child dashboards
+  createdAt:     DateTime?                               // When created
+  updatedAt:     DateTime?                               // When last modified
+}
+
+// Theme configuration
+ThemeConfig: Dict {
+  mode:       ThemeMode?                                 // Color mode preference
+  primary:    Str?                                       // Primary accent color
+  background: Str?                                       // Background color
+}
+
+ThemeMode: Enum { light, dark, system }

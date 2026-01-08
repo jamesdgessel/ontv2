@@ -1,0 +1,16 @@
+version=3.0
+id=2f61e501-46d15530
+licensee=SkyForge Labs
+product=1faf38c6-4595b720 SkySpark
+vendor=1306de1e-6b1fa603 SkyFoundry
+org=2f5b3966-e8007b5d SkyForge Labs
+authority=skyfoundry
+points=10
+features=core,conn,analytics
+weather=skyfoundry
+maintDue=2026-03-01
+devOnly=false
+saas=false
+mod=2025-03-10T18:00:35.676Z UTC
+generated=2025-12-29T20:14:39.747Z UTC
+sig=LXPo2rjfCfgFrhE9J4z3mbeLD5gqdvcAUrkUCNKK0sKg4WC7W6TnJBIclCdKIjAcrYZj3yyx7KahATf_6qWffg

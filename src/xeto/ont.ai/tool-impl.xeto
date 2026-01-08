@@ -1,0 +1,29 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Tool implementations - extensible via subtypes
+//
+
+// Base tool implementation - extend for new impl types
+ToolImpl: Dict <abstract> {}
+
+// Axon function implementation
+AxonToolImpl: ToolImpl {
+  axonImpl       // Marker for filtering
+  func: Str      // Axon function name
+}
+
+// API endpoint implementation
+ApiToolImpl: ToolImpl {
+  apiImpl        // Marker for filtering
+  method: Str    // HTTP method: GET, POST, etc.
+  endpoint: Str  // API endpoint path
+}
+
+// Built-in system tool
+BuiltinToolImpl: ToolImpl {
+  builtinImpl    // Marker for filtering
+  handler: Str   // Handler identifier
+}
+

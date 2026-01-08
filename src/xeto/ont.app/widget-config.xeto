@@ -1,0 +1,87 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Widget configurations - type-specific settings
+//
+
+// Base widget configuration
+WidgetConfig: Dict {
+  title:      Str?   // Override display title
+  refreshMs:  Int?   // Auto-refresh interval in ms
+  showBorder: Bool?  // Show widget border
+}
+
+// Chart widget configuration
+ChartConfig: WidgetConfig {
+  chartType: ChartType   // Type of chart
+  xAxis:     AxisConfig? // X-axis configuration
+  yAxis:     AxisConfig? // Y-axis configuration
+  legend:    Bool?       // Show legend
+  stacked:   Bool?       // Stack series
+}
+
+// Type of chart visualization (enum - fixed values)
+ChartType: Enum {
+  line     // Line chart
+  bar      // Bar chart
+  area     // Area chart
+  pie      // Pie chart
+  scatter  // Scatter plot
+  heatmap  // Heat map
+}
+
+// Axis configuration for charts
+AxisConfig: Dict {
+  label: Str?     // Axis label
+  min:   Number?  // Minimum value
+  max:   Number?  // Maximum value
+  unit:  Str?     // Unit for display
+}
+
+// Table widget configuration
+TableConfig: WidgetConfig {
+  columns:    List?<of:ColumnConfig>  // Column definitions
+  pageSize:   Int?                    // Rows per page
+  sortable:   Bool?                   // Enable sorting
+  filterable: Bool?                   // Enable filtering
+}
+
+// Column configuration for tables
+ColumnConfig: Dict {
+  field:    Str    // Field/tag name
+  header:   Str?   // Column header text
+  width:    Int?   // Column width in px
+  format:   Str?   // Format string
+  sortable: Bool?  // Column sortable
+}
+
+// Card widget configuration
+CardConfig: WidgetConfig {
+  icon:       Str?    // Icon name
+  valueField: Str?    // Field to display as main value
+  labelField: Str?    // Field to display as label
+  trendField: Str?    // Field for trend indicator
+}
+
+// Text widget configuration
+TextConfig: WidgetConfig {
+  content:  Str?   // Static text/markdown content
+  format:   TextFormat?  // Text format
+}
+
+// Text format type (enum - fixed values)
+TextFormat: Enum {
+  plain     // Plain text
+  markdown  // Markdown formatted
+  html      // HTML (sanitized)
+}
+
+// Map widget configuration
+MapConfig: WidgetConfig {
+  centerLat:  Number?  // Center latitude
+  centerLng:  Number?  // Center longitude
+  zoom:       Int?     // Zoom level
+  mapStyle:   Str?     // Map style name
+}
+

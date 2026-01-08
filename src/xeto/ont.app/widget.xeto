@@ -1,0 +1,44 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Widget - visual component within a dashboard
+// LLM: Widget is a FLAT entity. References BlockTemplate for rendering.
+// Follows flat architecture: Widget entity links to parent Dashboard via Ref.
+//
+
+// Visual component within a dashboard.
+// Each widget is an independent entity (not nested in Dashboard).
+// Can reference shared BlockTemplate OR have inline config.
+Widget: OntEntity {
+  widget                          // Marker for filtering
+  dis:          Str               // Display name
+  dashboardRef: Ref<of:Dashboard> // Parent dashboard (flat link!)
+  dashboard:    Query<of:Dashboard, via:"dashboardRef">
+  widgetType:   WidgetType        // Type for marker filtering
+  position:     GridPosition      // Position in dashboard grid (value type, OK inline)
+  
+  // Block rendering: prefer template ref, fallback to inline config
+  blockTemplate: Ref?<of:BlockTemplate>  // Shared template (flat ref)
+  config:        Dict?                    // OR inline config (small, widget-specific)
+  
+  sortOrder:    Int?              // Render order
+}
+
+// Widget types (Choice pattern for marker queries)
+// Enables: readAll(widget and chartWidget)
+WidgetType: Choice <sealed>
+ChartWidgetType: WidgetType { chartWidget }
+TableWidgetType: WidgetType { tableWidget }
+TextWidgetType: WidgetType { textWidget }
+MetricWidgetType: WidgetType { metricWidget }
+CustomWidgetType: WidgetType { customWidget }
+
+// Position in a 2D grid layout (value type - OK as inline Dict)
+GridPosition: Dict {
+  x: Int  // Column position (0-based)
+  y: Int  // Row position (0-based)
+  w: Int  // Width in grid units
+  h: Int  // Height in grid units
+}
+

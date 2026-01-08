@@ -1,0 +1,35 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Data source - binds widgets to data
+//
+
+// Base data source - extend for new source types
+DataSource: Dict <abstract> {}
+
+// Axon query data source
+AxonSource: DataSource {
+  axonSource        // Marker for filtering
+  expr: Str         // Axon expression
+}
+
+// Haystack filter data source
+FilterSource: DataSource {
+  filterSource      // Marker for filtering
+  filter: Filter    // Haystack filter
+  limit:  Int?      // Max results
+}
+
+// Reference data source - points to specific entity
+RefSource: DataSource {
+  refSource         // Marker for filtering
+  targetRef: Ref    // Reference to target entity
+}
+
+// Static data source - inline data
+StaticSource: DataSource {
+  staticSource      // Marker for filtering
+  data: Dict        // Static data dict
+}
+

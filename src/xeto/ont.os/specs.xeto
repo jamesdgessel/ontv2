@@ -1,0 +1,63 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// History:
+//   29 Dec 2025  Initial creation
+//
+
+// =============================================================================
+// BASE ENTITY
+// =============================================================================
+
+// Base entity for all Ontologent managed records.
+// All ont.* specs should inherit from this.
+OntEntity: Entity <abstract> {
+  ont  // Marker tag for all Ontologent entities
+}
+
+// =============================================================================
+// COMMON MIXINS
+// =============================================================================
+
+// Mixin for entities with audit timestamps
+Auditable: Dict {
+  createdAt: DateTime?  // When entity was created
+  updatedAt: DateTime?  // When entity was last modified
+  createdBy: Ref?       // User who created entity
+  updatedBy: Ref?       // User who last modified entity
+}
+
+// Mixin for entities that support ordering
+Orderable: Dict {
+  sortOrder: Int?  // Sort position within parent container
+}
+
+// Mixin for entities that can be soft-deleted
+Archivable: Dict {
+  archived:   Marker?    // Marked if entity is archived
+  archivedAt: DateTime?  // When entity was archived
+  archivedBy: Ref?       // User who archived entity
+}
+
+// Mixin for entities with display metadata
+Displayable: Dict {
+  dis:         Str    // Display name
+  description: Str?   // Longer description
+  icon:        Str?   // Icon name for UI
+}
+
+// =============================================================================
+// COMMON VALUE TYPES
+// =============================================================================
+
+// Position in a 2D grid layout
+GridPosition: Dict {
+  x: Int  // Column position (0-based)
+  y: Int  // Row position (0-based)
+  w: Int  // Width in grid units
+  h: Int  // Height in grid units
+}
+
+// Key-value configuration - use Dict for flexible key-value storage
+// Instead of List<ConfigEntry>, use a Dict where keys are config names

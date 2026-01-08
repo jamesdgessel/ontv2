@@ -1,0 +1,21 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Conversation - chat session between user and AI
+//
+
+// Chat session between user and AI assistant.
+Conversation: OntEntity {
+  conversation                                         // Marker for filtering
+  dis:          Str?                                   // Display title
+  workspaceRef: Ref<of:Workspace>                      // Parent workspace
+  agentRef:     Ref?<of:Agent>                         // Agent configuration
+  model:        Str?                                   // Model override
+  systemPrompt: Str?                                   // System prompt override
+  totalTokens:  Int?                                   // Total tokens used
+  createdAt:    DateTime?                              // When started
+  updatedAt:    DateTime?                              // Last message time
+  messages:     Query<of:Message, via:"conversationRef"> // Child messages
+}
+

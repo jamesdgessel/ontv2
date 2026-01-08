@@ -1,0 +1,24 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Dashboard - visual display of widgets
+//
+
+// Visual display containing a collection of widgets.
+Dashboard: OntEntity & Auditable & Sortable {
+  dashboard                                        // Marker for filtering
+  dis:          Str                                // Display name
+  description:  Str?                               // Optional description
+  workspaceRef: Ref<of:Workspace>                  // Parent workspace
+  layout:       DashboardLayout?                   // Grid layout config
+  widgets:      Query<of:Widget, via:"dashboardRef"> // Child widgets
+}
+
+// Dashboard grid layout configuration
+DashboardLayout: Dict {
+  columns:          Int "12"  // Number of columns in grid
+  rowHeight:        Int "80"  // Height of each row in pixels
+  margin:           Int "8"   // Margin between widgets
+  containerPadding: Int "8"   // Padding inside container
+}

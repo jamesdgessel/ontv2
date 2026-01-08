@@ -1,0 +1,17 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+
+pragma: Lib <
+  doc: "Ontologent application entities - Workspace, Dashboard, Widget, etc."
+  version: "0.0.1"
+  depends: {
+    { lib: "sys", versions: "5.0.x" }
+    { lib: "ont.os", versions: "0.0.x" }
+  }
+  org: {
+    dis: "Ontologent"
+    uri: "https://ontologent.ai"
+  }
+>

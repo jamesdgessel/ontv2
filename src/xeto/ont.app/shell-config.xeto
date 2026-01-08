@@ -1,0 +1,24 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Shell configuration for AI workspace
+//
+
+// Configuration for the AI shell within a workspace
+ShellConfig: Dict {
+  model:        Str?      // Default AI model (e.g., "claude-sonnet-4-20250514")
+  systemPrompt: Str?      // Default system prompt
+  temperature:  Number?   // Temperature 0-1
+  maxTokens:    Int?      // Max response tokens
+  tools:        ToolSet?  // Available tools
+}
+
+// Set of enabled tools for a shell
+ToolSet: Dict {
+  axon:     Marker?  // Enable Axon query tool
+  read:     Marker?  // Enable data read tool
+  write:    Marker?  // Enable data write tool
+  navigate: Marker?  // Enable navigation tool
+}
+

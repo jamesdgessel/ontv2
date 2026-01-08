@@ -1,0 +1,67 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Pre-built instances - generic templates for common use cases
+//
+
+// =============================================================================
+// WORKSPACE TEMPLATES
+// =============================================================================
+
+// Default blank workspace - minimal starting point
+@default-workspace: Workspace {
+  dis: "New Workspace"
+  description: "A blank workspace ready for customization"
+}
+
+// Analytics-focused workspace with pre-configured shell
+@analytics-workspace: Workspace {
+  dis: "Analytics Workspace"
+  description: "Pre-configured for data analysis workflows"
+  shellConfig: ShellConfig {
+    model: "claude-sonnet-4-20250514"
+    systemPrompt: "You are an analytics assistant. Help users explore and visualize data."
+    tools: ToolSet { axon, read }
+  }
+}
+
+// Operations workspace for monitoring
+@operations-workspace: Workspace {
+  dis: "Operations Workspace"
+  description: "Pre-configured for operational monitoring"
+  shellConfig: ShellConfig {
+    model: "claude-sonnet-4-20250514"
+    systemPrompt: "You are an operations assistant. Help monitor systems and identify issues."
+    tools: ToolSet { axon, read, navigate }
+  }
+}
+
+// =============================================================================
+// DASHBOARD TEMPLATES
+// =============================================================================
+
+// Blank dashboard - empty canvas
+@blank-dashboard: Dashboard {
+  dis: "New Dashboard"
+  description: "An empty dashboard"
+  layout: DashboardLayout {
+    columns: 12
+    rowHeight: 80
+    margin: 8
+    containerPadding: 16
+  }
+}
+
+// Overview dashboard with standard layout
+@overview-dashboard: Dashboard {
+  dis: "Overview Dashboard"
+  description: "Standard overview layout with KPIs and charts"
+  layout: DashboardLayout {
+    columns: 12
+    rowHeight: 100
+    margin: 12
+    containerPadding: 24
+  }
+}
+

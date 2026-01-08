@@ -1,0 +1,33 @@
+//
+// Copyright (c) 2025, Ontologent
+// Licensed under the Academic Free License version 3.0
+//
+// Message - single turn in a conversation
+//
+
+// Single turn in a conversation.
+Message: OntEntity {
+  message                               // Marker for filtering
+  conversationRef: Ref<of:Conversation> // Parent conversation
+  role:            MessageRole          // Role: user, assistant, etc.
+  content:         Str                  // Message content text
+  toolCalls:       List?<of:ToolCall>   // Tool calls made
+  toolResults:     List?<of:ToolResult> // Results from tools
+  tokenUsage:      TokenUsage?          // Token counts
+  createdAt:       DateTime?            // When created
+}
+
+// Role of a message in conversation (enum - fixed values)
+MessageRole: Enum {
+  user       // Human user input
+  assistant  // AI assistant response
+  system     // System prompt
+  tool       // Tool result
+}
+
+// Token usage statistics
+TokenUsage: Dict {
+  input:  Int  // Input/prompt tokens
+  output: Int  // Output/completion tokens
+}
+
