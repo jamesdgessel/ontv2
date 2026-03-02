@@ -26,3 +26,4 @@ WidgetBlockCategory: BlockCategory { widgetBlock }
 FormBlockCategory: BlockCategory { formBlock }
 NavBlockCategory: BlockCategory { navBlock }
 
+
